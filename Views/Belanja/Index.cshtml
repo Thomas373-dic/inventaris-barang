@@ -1,0 +1,88 @@
+@model BelanjaVm
+@{
+    ViewData["Title"] = "Lihat dan Beli Barang";
+}
+<h1 class="judul">Lihat dan Beli Barang</h1>
+
+<div class="dua-kolom">
+    <section>
+        <form method="get" asp-controller="Belanja" asp-action="Index" class="cari">
+            <input name="q" value="@Model.Q" placeholder="Cari kode, nama, atau kategori..." />
+            <button type="submit" class="btn">Cari</button>
+        </form>
+
+        <div class="tabel-wrap">
+            <table>
+                <thead>
+                    <tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th class="r">Stok</th><th class="r">Harga</th><th>Beli</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var b in Model.Barang)
+                {
+                    <tr>
+                        <td>@b.KodeBarang</td>
+                        <td>@b.NamaBarang</td>
+                        <td>@b.Kategori</td>
+                        <td class="r">@b.Stok</td>
+                        <td class="r">@Fmt.Rp(b.Harga)</td>
+                        <td>
+                            @if (b.Stok > 0)
+                            {
+                                <form method="post" asp-controller="Belanja" asp-action="Tambah" class="inline">
+                                    <input type="hidden" name="id" value="@b.Id" />
+                                    <input type="number" name="jumlah" value="1" min="1" max="@b.Stok" class="kecil" />
+                                    <button type="submit" class="btn-kecil">Tambah</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="hint">Habis</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (Model.Barang.Count == 0)
+                {
+                    <tr><td colspan="6" class="kosong">Barang tidak ditemukan.</td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <aside class="kartu">
+        <h2>Keranjang Belanja</h2>
+        @if (Model.Keranjang.Count == 0)
+        {
+            <p class="hint">Keranjang masih kosong.</p>
+        }
+        else
+        {
+            <table>
+                <thead><tr><th>Barang</th><th class="r">Jml</th><th class="r">Subtotal</th><th></th></tr></thead>
+                <tbody>
+                @foreach (var i in Model.Keranjang)
+                {
+                    <tr>
+                        <td>@i.Nama</td>
+                        <td class="r">@i.Jumlah</td>
+                        <td class="r">@Fmt.Rp(i.Subtotal)</td>
+                        <td>
+                            <form method="post" asp-controller="Belanja" asp-action="HapusItem">
+                                <input type="hidden" name="id" value="@i.BarangId" />
+                                <button type="submit" class="btn-kecil bahaya" title="Hapus item">x</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            <p class="total">Total : @Fmt.Rp(Model.Total)</p>
+            <a class="btn utama blok" asp-action="Bayar">Bayar &amp; Cetak Resi</a>
+            <form method="post" asp-controller="Belanja" asp-action="Kosongkan">
+                <button type="submit" class="btn blok">Kosongkan</button>
+            </form>
+            <p class="hint">Setelah klik Bayar, pilih metode pembayaran (Bank atau E-Wallet).</p>
+        }
+    </aside>
+</div>
