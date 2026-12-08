@@ -1,0 +1,34 @@
+@model LoginVm
+@{
+    ViewData["Title"] = "Login";
+}
+<div class="kartu tengah">
+    <h1 class="judul c">Aplikasi Inventaris Barang</h1>
+    <p class="hint c">Silakan login untuk melanjutkan</p>
+
+    @if (!string.IsNullOrEmpty(StatusApp.ErrorDb))
+    {
+        <div class="alert err">Database belum siap: @StatusApp.ErrorDb</div>
+    }
+    @if (DatabaseConfig.IsPasswordStillPlaceholder())
+    {
+        <div class="alert err">Password MySQL belum diatur. Buka <b>DatabaseConfig.cs</b> lalu ganti nilai <b>Password</b>.</div>
+    }
+    <div asp-validation-summary="ModelOnly" class="alert err"></div>
+
+    <form method="post" asp-controller="Account" asp-action="Login">
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <label asp-for="Username">Username</label>
+        <input asp-for="Username" autocomplete="username" autofocus />
+        <span asp-validation-for="Username" class="field-err"></span>
+
+        <label asp-for="Password">Password</label>
+        <input asp-for="Password" type="password" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="field-err"></span>
+
+        <p><a asp-action="LupaPassword">Lupa password?</a></p>
+        <button type="submit" class="btn utama blok">Login</button>
+    </form>
+    <a class="btn blok" asp-action="Daftar">Buat Akun Baru</a>
+</div>

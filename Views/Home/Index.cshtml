@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Menu Utama";
+}
+<div class="kartu tengah">
+    <h1 class="judul c">Selamat datang, @User.NamaLengkap()</h1>
+    <p class="hint c">Login sebagai: @User.Peran().ToUpper()</p>
+
+    @if (User.IsAdmin())
+    {
+        <a class="btn besar blok" asp-controller="Barang" asp-action="Index">Data Barang</a>
+        <a class="btn besar blok" asp-controller="Pengguna" asp-action="Index">Data Pengguna</a>
+        <a class="btn besar blok" asp-controller="Riwayat" asp-action="Index">Riwayat Semua Transaksi</a>
+    }
+    else
+    {
+        <a class="btn besar blok" asp-controller="Belanja" asp-action="Index">Lihat dan Beli Barang</a>
+        <a class="btn besar blok" asp-controller="Riwayat" asp-action="Index">Riwayat Pembelian Saya</a>
+    }
+    <form method="post" asp-controller="Account" asp-action="Logout">
+        <button type="submit" class="btn besar blok">Logout</button>
+    </form>
+</div>
