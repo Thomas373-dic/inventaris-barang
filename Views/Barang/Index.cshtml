@@ -1,0 +1,45 @@
+@model List<Barang>
+@{
+    ViewData["Title"] = "Data Barang";
+    string q = ViewBag.Q as string ?? "";
+}
+<h1 class="judul">Data Barang</h1>
+
+<div class="bar-alat">
+    <form method="get" asp-controller="Barang" asp-action="Index" class="cari">
+        <input name="q" value="@q" placeholder="Cari kode, nama, atau kategori..." />
+        <button type="submit" class="btn">Cari</button>
+    </form>
+    <a class="btn utama" asp-action="Tambah">+ Tambah Barang</a>
+</div>
+
+<div class="tabel-wrap">
+    <table>
+        <thead>
+            <tr><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th class="r">Stok</th><th class="r">Harga</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td>@b.KodeBarang</td>
+                <td>@b.NamaBarang</td>
+                <td>@b.Kategori</td>
+                <td class="r">@b.Stok</td>
+                <td class="r">@Fmt.Rp(b.Harga)</td>
+                <td class="aksi">
+                    <a class="btn-kecil" asp-action="Ubah" asp-route-id="@b.Id">Ubah</a>
+                    <form method="post" asp-controller="Barang" asp-action="Hapus" asp-route-id="@b.Id" data-konfirmasi="Hapus barang &quot;@b.NamaBarang&quot;?">
+                        <button type="submit" class="btn-kecil bahaya">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="6" class="kosong">Belum ada data barang.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+<p class="hint">Total: @Model.Count barang | Nilai stok: @Fmt.Rp(Model.Sum(b => b.Stok * b.Harga))</p>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Aplikasi Inventaris Barang</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="topbar no-print">
+        <a class="brand" href="/">Aplikasi Inventaris Barang</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <nav>
+                <a asp-controller="Home" asp-action="Index">Menu</a>
+                @if (User.IsAdmin())
+                {
+                    <a asp-controller="Barang" asp-action="Index">Data Barang</a>
+                    <a asp-controller="Pengguna" asp-action="Index">Data Pengguna</a>
+                    <a asp-controller="Riwayat" asp-action="Index">Riwayat Transaksi</a>
+                }
+                else
+                {
+                    <a asp-controller="Belanja" asp-action="Index">Lihat dan Beli Barang</a>
+                    <a asp-controller="Riwayat" asp-action="Index">Riwayat Pembelian Saya</a>
+                }
+            </nav>
+            <div class="akun">
+                <span>@User.NamaLengkap() (@User.Peran().ToUpper())</span>
+                <form method="post" asp-controller="Account" asp-action="Logout">
+                    <button type="submit" class="btn-kecil">Logout</button>
+                </form>
+            </div>
+        }
+    </header>
+
+    <main class="konten">
+        @if (TempData["Info"] is string info)
+        {
+            <div class="alert ok">@info</div>
+        }
+        @if (TempData["Error"] is string galat)
+        {
+            <div class="alert err">@galat</div>
+        }
+        @RenderBody()
+    </main>
+
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,43 @@
+@model Barang
+@{
+    ViewData["Title"] = ViewBag.Judul as string ?? "Barang";
+    var kategori = ViewBag.Kategori as List<string> ?? new List<string>();
+    bool ubah = Model.Id > 0;
+}
+<div class="kartu tengah lebar">
+    <h1 class="judul">@ViewBag.Judul</h1>
+    <div asp-validation-summary="ModelOnly" class="alert err"></div>
+
+    <form method="post" asp-controller="Barang" asp-action="@(ubah ? "Ubah" : "Tambah")" asp-route-id="@(ubah ? Model.Id : (int?)null)">
+        <label asp-for="KodeBarang">Kode barang</label>
+        <input asp-for="KodeBarang" maxlength="20" />
+        <span asp-validation-for="KodeBarang" class="field-err"></span>
+
+        <label asp-for="NamaBarang">Nama barang</label>
+        <input asp-for="NamaBarang" maxlength="100" />
+        <span asp-validation-for="NamaBarang" class="field-err"></span>
+
+        <label asp-for="Kategori">Kategori</label>
+        <input asp-for="Kategori" list="daftarKategori" maxlength="50" />
+        <datalist id="daftarKategori">
+            @foreach (var k in kategori)
+            {
+                <option value="@k"></option>
+            }
+        </datalist>
+        <span asp-validation-for="Kategori" class="field-err"></span>
+
+        <label asp-for="Stok">Stok</label>
+        <input asp-for="Stok" type="number" min="0" step="1" />
+        <span asp-validation-for="Stok" class="field-err"></span>
+
+        <label asp-for="Harga">Harga (Rp)</label>
+        <input asp-for="Harga" type="number" min="0" step="any" />
+        <span asp-validation-for="Harga" class="field-err"></span>
+
+        <div class="baris-tombol">
+            <button type="submit" class="btn utama">Simpan</button>
+            <a class="btn" asp-action="Index">Batal</a>
+        </div>
+    </form>
+</div>

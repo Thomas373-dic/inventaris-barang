@@ -1,0 +1,43 @@
+@model DaftarVm
+@{
+    ViewData["Title"] = "Buat Akun Baru";
+}
+<div class="kartu tengah lebar">
+    <h1 class="judul">Buat Akun Baru</h1>
+    <div asp-validation-summary="ModelOnly" class="alert err"></div>
+
+    <form method="post" asp-controller="Account" asp-action="Daftar">
+        <label asp-for="NamaLengkap">Nama lengkap</label>
+        <input asp-for="NamaLengkap" />
+        <span asp-validation-for="NamaLengkap" class="field-err"></span>
+
+        <label asp-for="Username">Username</label>
+        <input asp-for="Username" autocomplete="username" />
+        <span asp-validation-for="Username" class="field-err"></span>
+
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" type="email" />
+        <span asp-validation-for="Email" class="field-err"></span>
+
+        <label asp-for="Password">Password</label>
+        <input asp-for="Password" type="password" autocomplete="new-password" />
+        <span asp-validation-for="Password" class="field-err"></span>
+
+        <label asp-for="Konfirmasi">Ulangi password</label>
+        <input asp-for="Konfirmasi" type="password" autocomplete="new-password" />
+        <span asp-validation-for="Konfirmasi" class="field-err"></span>
+
+        <label asp-for="Pertanyaan">Pertanyaan keamanan</label>
+        <select asp-for="Pertanyaan" asp-items="@(new SelectList(Keamanan.DaftarPertanyaan))"></select>
+
+        <label asp-for="Jawaban">Jawaban</label>
+        <input asp-for="Jawaban" autocomplete="off" />
+        <span asp-validation-for="Jawaban" class="field-err"></span>
+        <p class="hint">Pertanyaan keamanan dipakai jika Anda lupa password.</p>
+
+        <div class="baris-tombol">
+            <button type="submit" class="btn utama">Daftar</button>
+            <a class="btn" asp-action="Login">Batal</a>
+        </div>
+    </form>
+</div>
