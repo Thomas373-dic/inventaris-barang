@@ -1,0 +1,62 @@
+@model BayarVm
+@{
+    ViewData["Title"] = "Pembayaran";
+}
+<h1 class="judul">Pembayaran</h1>
+
+<div class="dua-kolom bayar">
+    <section class="kartu">
+        <h2>Ringkasan belanja</h2>
+        <table>
+            <thead><tr><th>Barang</th><th class="r">Jml</th><th class="r">Subtotal</th></tr></thead>
+            <tbody>
+            @foreach (var i in Model.Items)
+            {
+                <tr><td>@i.Nama</td><td class="r">@i.Jumlah</td><td class="r">@Fmt.Rp(i.Subtotal)</td></tr>
+            }
+            </tbody>
+        </table>
+        <p class="total">Total yang harus dibayar: @Fmt.Rp(Model.Total)</p>
+        <a class="btn" asp-action="Index">&laquo; Kembali ke keranjang</a>
+    </section>
+
+    <form id="formBukti" method="post" enctype="multipart/form-data" asp-controller="Belanja" asp-action="Selesai">
+        <section class="kartu">
+            <h2>1. Pilih metode pembayaran</h2>
+            <div class="pilih-kelompok">
+                <label><input type="radio" name="kelompok" value="Bank" checked /> Transfer Bank</label>
+                <label><input type="radio" name="kelompok" value="E-Wallet" /> E-Wallet</label>
+            </div>
+
+            <label for="pilihan">Pilihan</label>
+            <select id="pilihan"></select>
+
+            <label for="atasNama">Atas nama</label>
+            <input id="atasNama" readonly />
+
+            <label for="nomor" id="lblNomor">No. rekening</label>
+            <div class="baris-salin">
+                <input id="nomor" class="nomor" readonly />
+                <button type="button" id="btnSalin" class="btn">Salin Nomor</button>
+            </div>
+            <p id="infoSalin" class="hint">Klik <b>Salin Nomor</b> terlebih dahulu, lalu tempel nomornya di aplikasi bank / e-wallet Anda.</p>
+
+            <input type="hidden" name="metode" id="metode" />
+            <button type="button" id="btnSudah" class="btn utama blok" disabled>Saya Sudah Bayar</button>
+        </section>
+
+        <section class="kartu hidden" id="stepBukti">
+            <h2>2. Unggah foto bukti pembayaran</h2>
+            <input type="file" name="bukti" id="bukti" accept="image/jpeg,image/png,image/webp" />
+            <p class="hint">Format JPG, PNG, atau WEBP, maksimal 5 MB.</p>
+            <img id="preview" class="preview hidden" alt="Pratinjau bukti pembayaran" />
+            <button type="submit" id="btnKirim" class="btn utama blok" disabled>Kirim Bukti &amp; Cetak Resi</button>
+        </section>
+    </form>
+</div>
+
+<script id="dataBayar" type="application/json">@Html.Raw(Model.PilihanJson)</script>
+
+@section Scripts {
+    <script src="~/js/bayar.js"></script>
+}
