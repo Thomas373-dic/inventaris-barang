@@ -1,0 +1,55 @@
+@model Transaksi
+@{
+    ViewData["Title"] = "Resi " + Model.NoTransaksi;
+    bool cetak = ViewBag.Cetak == true;
+}
+<div class="resi" id="resi" data-cetak="@(cetak ? "1" : "0")">
+    <div class="resi-judul">
+        <strong>APLIKASI INVENTARIS BARANG</strong><br />
+        RESI PEMBAYARAN
+    </div>
+    <hr />
+    <table class="resi-info">
+        <tr><td>No</td><td>: @Model.NoTransaksi</td></tr>
+        <tr><td>Tanggal</td><td>: @Fmt.Tgl(Model.Tanggal)</td></tr>
+        <tr><td>Pembeli</td><td>: @Model.Pembeli</td></tr>
+    </table>
+    <hr />
+    <table class="resi-item">
+        @foreach (var i in Model.Items)
+        {
+            <tr><td colspan="2">@i.Nama</td></tr>
+            <tr><td>&nbsp;&nbsp;@i.Jumlah x @Fmt.Rp(i.Harga)</td><td class="r">@Fmt.Rp(i.Subtotal)</td></tr>
+        }
+    </table>
+    <hr />
+    <table class="resi-item">
+        <tr><td><strong>TOTAL</strong></td><td class="r"><strong>@Fmt.Rp(Model.Total)</strong></td></tr>
+        <tr><td>METODE</td><td class="r">@Model.Metode</td></tr>
+        <tr><td>BUKTI BAYAR</td><td class="r">@(string.IsNullOrEmpty(Model.BuktiBayar) ? "-" : "Terlampir")</td></tr>
+    </table>
+    <hr />
+    <p class="c">Terima kasih atas pembelian Anda</p>
+</div>
+
+<div class="baris-tombol tengah-baris no-print">
+    <button type="button" class="btn utama" id="btnCetak">Cetak Resi</button>
+    <a class="btn" asp-action="Index">Kembali ke Riwayat</a>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.BuktiBayar))
+{
+    <div class="kartu tengah no-print">
+        <h2>Foto bukti pembayaran</h2>
+        <img class="preview" src="@Url.Action("Bukti", "Riwayat", new { id = Model.Id })" alt="Bukti pembayaran" />
+    </div>
+}
+
+@section Scripts {
+    <script>
+        document.getElementById('btnCetak').addEventListener('click', function () { window.print(); });
+        if (document.getElementById('resi').dataset.cetak === '1') {
+            window.addEventListener('load', function () { setTimeout(function () { window.print(); }, 400); });
+        }
+    </script>
+}

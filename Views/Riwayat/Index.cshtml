@@ -1,0 +1,32 @@
+@model List<Transaksi>
+@{
+    ViewData["Title"] = User.IsAdmin() ? "Riwayat Semua Transaksi" : "Riwayat Pembelian Saya";
+}
+<h1 class="judul">@ViewData["Title"]</h1>
+
+<div class="tabel-wrap">
+    <table>
+        <thead>
+            <tr><th>No. Transaksi</th><th>Tanggal</th><th>Pembeli</th><th class="r">Total</th><th>Metode Bayar</th><th>Bukti</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.NoTransaksi</td>
+                <td>@Fmt.Tgl(t.Tanggal)</td>
+                <td>@t.Pembeli</td>
+                <td class="r">@Fmt.Rp(t.Total)</td>
+                <td>@t.Metode</td>
+                <td>@(string.IsNullOrEmpty(t.BuktiBayar) ? "-" : "Ada")</td>
+                <td><a class="btn-kecil" asp-action="Resi" asp-route-id="@t.Id">Lihat / Cetak Resi</a></td>
+            </tr>
+        }
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="7" class="kosong">Belum ada transaksi.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+<p class="hint">Jumlah transaksi: @Model.Count | Total penjualan: @Fmt.Rp(Model.Sum(t => t.Total))</p>
