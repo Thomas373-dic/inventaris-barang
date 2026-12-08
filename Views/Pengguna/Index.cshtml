@@ -1,0 +1,34 @@
+@model List<User>
+@{
+    ViewData["Title"] = "Data Pengguna";
+}
+<h1 class="judul">Data Pengguna</h1>
+<p class="hint">Password disimpan terenkripsi (hash), jadi tidak bisa dilihat siapa pun termasuk Admin. Jika user lupa password, isi password baru lalu klik Reset.</p>
+
+<div class="tabel-wrap">
+    <table>
+        <thead>
+            <tr><th>Username</th><th>Password</th><th>Nama Lengkap</th><th>Email</th><th>Role</th><th>Terdaftar</th><th>Reset Password</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Username</td>
+                <td class="hint">******** (terenkripsi)</td>
+                <td>@u.NamaLengkap</td>
+                <td>@(string.IsNullOrEmpty(u.Email) ? "-" : u.Email)</td>
+                <td>@u.Role</td>
+                <td>@Fmt.Tgl(u.DibuatPada)</td>
+                <td>
+                    <form method="post" asp-controller="Pengguna" asp-action="Reset" class="inline">
+                        <input type="hidden" name="id" value="@u.Id" />
+                        <input type="text" name="passwordBaru" placeholder="password baru (min. 6)" autocomplete="off" />
+                        <button type="submit" class="btn-kecil">Reset</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
